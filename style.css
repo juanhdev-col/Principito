@@ -1,0 +1,215 @@
+/* ==========================
+   Reset
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #232741;
+    overflow-x: hidden;
+}
+
+.crafty-girls-regular {
+  font-family: "Crafty Girls", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+
+/* ==========================
+   Fondo de partículas
+========================== */
+
+#particles-js {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-color: #232741;
+
+    z-index: 1;
+}
+
+
+/* ==========================
+   Asteroide
+========================== */
+
+.asteroid-container {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) scale(1);
+
+    z-index: 10;
+
+    will-change: transform;
+}
+
+.asteroid-world {
+    position: relative;
+
+    width: 100px;
+    height: 100px;
+
+    animation: rotateAsteroid 120s linear infinite;
+}
+
+.asteroid {
+    width: 100px;
+    height: auto;
+    position: relative;
+    display: block;
+    z-index: 2;
+    
+}
+
+.volcano {
+    position: absolute;
+
+    width: 40px;
+
+    top: 1px;
+    left: 55px;
+
+    z-index: 1;
+
+    opacity: 0;
+
+    transform: scale(0);
+
+    pointer-events: none;
+}
+
+.volcano.show {
+    animation: volcanoPop 1s ease forwards;
+}
+
+@keyframes rotateAsteroid {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes volcanoPop {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+
+/* ==========================
+   Scroll
+========================== */
+
+.scroll-space {
+    height: 500vh;
+}
+
+/* ==========================
+   Texto inicio
+========================== */
+
+.first-text {
+    position: fixed;
+
+    top: 15%;
+    left: 50%;
+
+    transform: translateX(-50%) scale(1);
+
+    width: 80%;
+    max-width: 1000px;
+
+    z-index: 20;
+
+    text-align: center;
+
+    will-change: transform;
+}
+
+.first-text h1 {
+    color: white;
+
+    font-size: clamp(1.5rem, 2.5vw, 3rem);
+
+    font-family: "Crafty Girls";
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+
+/* ==========================
+   Btn comenzar viaje
+========================== */
+.start-journey {
+    position: fixed;
+
+    bottom: 10%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 30;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.8s ease;
+}
+
+.start-journey.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.start-journey button {
+    padding: 18px 40px;
+
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+
+    color: white;
+    background: transparent;
+
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+
+.start-journey button:hover {
+    transform: scale(1.05);
+
+    background: rgba(255,255,255,0.1);
+
+    box-shadow:
+        0 0 20px rgba(255,255,255,.2);
+}
